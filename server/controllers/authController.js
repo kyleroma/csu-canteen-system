@@ -3,13 +3,22 @@ const jwt = require("jsonwebtoken");
 const db = require("../models");
 const User = db.User;
 
+const STUDENT_DOMAIN = "@carsu.edu.ph";
+
 exports.register = async (req, res) => {
   try {
-    const { email, password, full_name, role, phone } = req.body;
+    const { password, full_name, phone } = req.body;
+    const email = String(req.body.email || "").trim();
 
     if (!email || !password || !full_name) {
       return res.status(400).json({
         message: "Email, password, and full name are required.",
+      });
+    }
+
+    if (!email.toLowerCase().endsWith(STUDENT_DOMAIN)) {
+      return res.status(400).json({
+        message: `Use your CSU email (${STUDENT_DOMAIN}).`,
       });
     }
 
@@ -32,8 +41,8 @@ exports.register = async (req, res) => {
       email,
       phone: phone || null,
       password_hash,
-      full_name,
-      role: role || "STUDENT",
+      full_name: String(full_name).trim(),
+      role: "STUDENT",
     });
 
     return res.status(201).json({
