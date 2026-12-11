@@ -1,5 +1,5 @@
 const db = require("../models");
-const { sequelize, MenuItem, PickupSlot, Order, OrderItem } = db;
+const { sequelize, MenuItem, PickupSlot, Order, OrderItem, Vendor } = db;
 
 function generateOrderCode() {
   const date = new Date();
@@ -18,6 +18,22 @@ exports.createOrder = async (studentId, slotId, cartItems) => {
     if (!slot) {
       const err = new Error("Pickup slot not found.");
       err.code = "SLOT_NOT_FOUND";
+      throw err;
+    }
+
+    if (new Date(slot.start_time) <= new Date()) {
+      const err = new Error(
+        "This pickup time has already passed. Please choose a later time.",
+      );
+      err.code = "SLOT_PASSED";
+      throw err;
+    }
+
+    const vendor = await Vendor.findByPk(slot.vendor_id, { transaction: t });
+
+    if (!vendor || !vendor.is_verified || !vendor.is_open) {
+      const err = new Error("This stall is closed right now.");
+      err.code = "STALL_CLOSED";
       throw err;
     }
 

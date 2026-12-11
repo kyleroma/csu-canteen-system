@@ -17,6 +17,7 @@ app.use("/api/vendor/menu", require("./routes/menuRoutes"));
 app.use("/api/vendor/orders", require("./routes/vendorOrderRoutes"));
 app.use("/api/vendor/slots", require("./routes/slotRoutes"));
 app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/vendor/stall", require("./routes/stallRoutes"));
 
 // health check — proves the server is alive
 app.get("/api/health", (req, res) => {

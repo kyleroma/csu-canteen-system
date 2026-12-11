@@ -30,6 +30,8 @@ exports.placeOrder = async (req, res) => {
   } catch (err) {
     const clientErrors = [
       "SLOT_NOT_FOUND",
+      "SLOT_PASSED",
+      "STALL_CLOSED",
       "SLOT_FULL",
       "ITEM_NOT_FOUND",
       "ITEM_SOLD_OUT",
